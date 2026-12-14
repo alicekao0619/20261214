@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D 多人互動闖關場景</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="style.css" />
+  <!-- 載入 p5.js、Three.js 與 Socket.IO 客戶端函式庫（供 mp.js 使用） -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <!-- 從指定多人伺服器載入官方 mp.js（不可改名或另存成本地檔案） -->
+  <script src="https://cfchen58.synology.me:3443/mp.js"></script>
+</head>
+<body>
+  <!-- 加入遊戲遮罩 -->
+  <div id="join-overlay">
+    <div class="panel-box">
+      <h2>加入全班 3D 互動場景</h2>
+      <input type="text" id="join-nickname" maxlength="12" placeholder="輸入暱稱（最多12字）" />
+      <select id="join-char">
+        <option value="0">角色 0（琥珀橘探險家）</option>
+        <option value="1">角色 1（天藍色領航員）</option>
+        <option value="2">角色 2（珊瑚紅挑戰者）</option>
+        <option value="3">角色 3（翡翠綠學者）</option>
+      </select>
+      <button id="join-btn">進入世界</button>
+    </div>
+  </div>
+
+  <!-- 右上角即時排行榜、答題進度與全班聊天室 -->
+  <div id="multiplayer-hud" class="hidden">
+    <div class="hud-header">
+      <span>🏆 六題全對排行榜</span>
+      <span id="online-count">線上: 1</span>
+    </div>
+    <div class="quiz-bar">
+      <span>答題：<strong id="quiz-progress">0 / 6</strong>（首答：<strong id="quiz-first">0</strong>）</span>
+      <span class="hint">按 1~6 答題</span>
+    </div>
+    <ul id="rank-list">
+      <li class="empty-tip">尚無人完成六題全對...</li>
+    </ul>
+
+    <!-- 全班即時聊天區（使用 MP.chat） -->
+    <div class="chat-section">
+      <div id="chat-messages"></div>
+      <div class="chat-input-row">
+        <input type="text" id="chat-input" maxlength="60" placeholder="輸入聊天訊息..." />
+        <button id="chat-send-btn">送出</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="scene.js"></script>
+  <script src="sketch.js"></script>
+</body>
+</html>
